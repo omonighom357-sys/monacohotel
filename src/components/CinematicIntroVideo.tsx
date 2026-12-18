@@ -9,8 +9,7 @@ interface CinematicIntroVideoProps {
   onComplete: () => void;
 }
 
-const INTRO_VIDEO_SRC = '/assets/aistudio/Tik_1798275781542_48dced65.mp4';
-const SLOW_CINEMA_RATE = 0.68;
+const INTRO_VIDEO_SRC = '/assets/aistudio/monaco_cinema_master.mp4';
 
 export function CinematicIntroVideo({ onComplete }: CinematicIntroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -20,7 +19,7 @@ export function CinematicIntroVideo({ onComplete }: CinematicIntroVideoProps) {
 
   const [entered, setEntered] = useState(false);
   const [exiting, setExiting] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const completedRef = useRef(false);
 
   const triggerExit = () => {
@@ -40,29 +39,35 @@ export function CinematicIntroVideo({ onComplete }: CinematicIntroVideoProps) {
     return () => window.cancelAnimationFrame(id);
   }, []);
 
-  // Configure slow cinematic playback rate & smooth 60fps progress bar
+  // Play native 1.0x pre-mastered slow cinema video with clean audio fallback & 60fps progress bar
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const applySlowPlayback = () => {
-      video.defaultPlaybackRate = SLOW_CINEMA_RATE;
-      video.playbackRate = SLOW_CINEMA_RATE;
+    video.defaultPlaybackRate = 1.0;
+    video.playbackRate = 1.0;
+    video.volume = 0.88;
+    video.muted = false;
+
+    const startPlayback = async () => {
+      try {
+        await video.play();
+        setIsMuted(false);
+      } catch {
+        // Fallback if browser blocks unmuted autoplay after door animation delay
+        video.muted = true;
+        setIsMuted(true);
+        try {
+          await video.play();
+        } catch {
+          window.setTimeout(() => {
+            if (!completedRef.current) triggerExit();
+          }, 1200);
+        }
+      }
     };
 
-    applySlowPlayback();
-    video.addEventListener('loadedmetadata', applySlowPlayback);
-    video.addEventListener('play', applySlowPlayback);
-
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        // Fallback: if browser blocks playback even muted, proceed cleanly after brief pause
-        window.setTimeout(() => {
-          if (!completedRef.current) triggerExit();
-        }, 1200);
-      });
-    }
+    startPlayback();
 
     let rafId: number | null = null;
     const syncProgress = () => {
@@ -77,8 +82,6 @@ export function CinematicIntroVideo({ onComplete }: CinematicIntroVideoProps) {
     rafId = window.requestAnimationFrame(syncProgress);
 
     return () => {
-      video.removeEventListener('loadedmetadata', applySlowPlayback);
-      video.removeEventListener('play', applySlowPlayback);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
@@ -87,10 +90,25 @@ export function CinematicIntroVideo({ onComplete }: CinematicIntroVideoProps) {
     const video = videoRef.current;
     if (!video) return;
     const nextMuted = !isMuted;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
-    if (!nextMuted && video.paused) {
-      video.play().catch(() => {});
+    if (nextMuted) {
+      video.muted = true;
+      setIsMuted(true);
+    } else {
+      video.volume = 0.05;
+      video.muted = false;
+      setIsMuted(false);
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+      const start = performance.now();
+      const ramp = (now: number) => {
+        const t = Math.min(1, (now - start) / 320);
+        if (videoRef.current && !videoRef.current.muted) {
+          videoRef.current.volume = 0.05 + t * 0.83;
+        }
+        if (t < 1) window.requestAnimationFrame(ramp);
+      };
+      window.requestAnimationFrame(ramp);
     }
   };
 
