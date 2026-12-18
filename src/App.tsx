@@ -9,6 +9,7 @@ import {
   JOURNEY_TOP_DOWN,
 } from './data/hotelData';
 import { DoubleDoorPortal } from './components/DoubleDoorPortal';
+import { CinematicIntroVideo } from './components/CinematicIntroVideo';
 import { HospitalityJourney } from './components/HospitalityJourney';
 import { PanoramicLineup } from './components/PanoramicLineup';
 import { LocationAtelier } from './components/LocationAtelier';
@@ -37,6 +38,7 @@ const NAV_ITEMS = [
 
 export default function App() {
   const [hasEnteredSite, setHasEnteredSite] = useState(false);
+  const [showIntroVideo, setShowIntroVideo] = useState(false);
   const [topDoorsOpen, setTopDoorsOpen] = useState(false);
   const [selectedSuite, setSelectedSuite] = useState<HotelSuite>(HOTEL_SPACES[0]);
   const [nights, setNights] = useState(2);
@@ -108,9 +110,15 @@ export default function App() {
   const handleToggleTopDoors = (open: boolean) => {
     setTopDoorsOpen(open);
     if (!open) {
+      setShowIntroVideo(false);
       setHasEnteredSite(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleIntroComplete = () => {
+    setShowIntroVideo(false);
+    setHasEnteredSite(true);
   };
 
   // Immediately open the booking form for any selected bookable suite
@@ -306,14 +314,19 @@ export default function App() {
           variant="entrance"
           isOpen={topDoorsOpen}
           isLockedGate={!hasEnteredSite}
-          onUnlockComplete={() => setHasEnteredSite(true)}
+          onUnlockComplete={() => setShowIntroVideo(true)}
           onToggleOpen={handleToggleTopDoors}
           selectedSuiteId={selectedSuite.id}
           onSelectSuite={(s) => handleBookSuite(s)}
           onExploreDirection={() => scrollToSection('journey-emerald')}
         />
 
-        {/* Website Content Strictly Gated Behind "Open Door" */}
+        {/* Cinematic Post-Door Slow Video Showcase Before Main Website Appears */}
+        {showIntroVideo && !hasEnteredSite && (
+          <CinematicIntroVideo onComplete={handleIntroComplete} />
+        )}
+
+        {/* Website Content Strictly Gated Behind "Open Door" + Video Showcase */}
         {hasEnteredSite && (
           <>
             {/* 2. Chapter I: Arrival-to-Rest 4-Step Story */}

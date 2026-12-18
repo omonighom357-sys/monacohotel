@@ -315,6 +315,24 @@
   }
 }
 
+/* Slow Cinematic Scale Drift for Post-Door Video Interlude */
+@keyframes cinemaDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-cinema-drift {
+  animation: cinemaDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -328,6 +346,7 @@
   .animate-seam-flare,
   .animate-luxury-fade,
   .animate-ken-burns,
+  .animate-cinema-drift,
   .animate-marquee,
   .animate-marquee-reverse,
   .animate-ambient-breath,
@@ -343,4 +362,3 @@
     transform: none !important;
   }
 }
-
