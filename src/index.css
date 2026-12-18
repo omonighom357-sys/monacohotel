@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Cinematic 3D Double-Door Stage (Entrance Gate Preserved) */
+.door-stage {
+  perspective: 2200px;
+}
+
+.door-leaf-left {
+  transform-origin: left center;
+  transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.door-leaf-right {
+  transform-origin: right center;
+  transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.doors-open .door-leaf-left {
+  transform: rotateY(-108deg);
+}
+
+.doors-open .door-leaf-right {
+  transform: rotateY(108deg);
+}
+
+/* Padlock Shackle & Medallion Choreography */
+.padlock-shackle {
+  transform-origin: 72% 85%;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.padlock-unlocked .padlock-shackle {
+  transform: translateY(-10px) rotate(24deg);
+}
+
+/* Subtle Specular Sheen across Gold Crest & CTAs */
+@keyframes goldSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.sheen-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 245, 214, 0.35) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: goldSheen 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+/* Radial Golden Seam Flare during Unlock */
+@keyframes seamFlare {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1.15);
+  }
+}
+
+.animate-seam-flare {
+  animation: seamFlare 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth Luxury Crossfade */
+@keyframes luxuryFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-luxury-fade {
+  animation: luxuryFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hero Slow Architectural Ken Burns Motion */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Continuous World-Class Amenities Marquee (Forward & Opposing Streams) */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollReverse 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Ambient Radial Glow Breathing */
+@keyframes ambientBreath {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-ambient-breath {
+  animation: ambientBreath 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Subtle Halo Orbit around Padlock Crest */
+@keyframes brassHaloOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-brass-orbit {
+  animation: brassHaloOrbit 36s linear infinite;
+  will-change: transform;
+}
+
+/* Drawer & Backdrop Choreography */
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.4;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawerBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-slide {
+  animation: drawerSlideIn 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-drawer-backdrop {
+  animation: drawerBackdropIn 0.4s ease-out forwards;
+}
+
+/* Subtle Metric / Counter Crossfade Pop */
+@keyframes metricSwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-metric-swap {
+  animation: metricSwap 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Header & Footer Staggered Nav Entrance */
+@keyframes headerEntrance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-header-entrance {
+  animation: headerEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle Cursor Spotlight on Dark & Light Cards */
+.card-spotlight {
+  position: relative;
+}
+
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(198, 156, 83, 0.14),
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Scroll-Driven CSS Variable Parallax Helpers */
+.scroll-parallax-even {
+  transform: translate3d(0, calc(var(--scroll-center, 0) * -14px), 0);
+  will-change: transform;
+}
+
+.scroll-parallax-odd {
+  transform: translate3d(0, calc(var(--scroll-center, 0) * 14px), 0);
+  will-change: transform;
+}
+
+@media (max-width: 1023px) {
+  .scroll-parallax-even,
+  .scroll-parallax-odd {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .door-leaf-left,
+  .door-leaf-right,
+  .padlock-shackle {
+    transition-duration: 0.01ms !important;
+  }
+  .sheen-sweep::after,
+  .animate-seam-flare,
+  .animate-luxury-fade,
+  .animate-ken-burns,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-ambient-breath,
+  .animate-brass-orbit,
+  .animate-drawer-slide,
+  .animate-drawer-backdrop,
+  .animate-metric-swap,
+  .animate-header-entrance {
+    animation: none !important;
+  }
+  .scroll-parallax-even,
+  .scroll-parallax-odd {
+    transform: none !important;
+  }
+}
+

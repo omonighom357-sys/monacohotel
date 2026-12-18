@@ -1,0 +1,6 @@
+{
+  "name": "Monaco Luxe Hotel",
+  "description": "Monaco Luxe Hotel in Ekete Inland, Ovwian, Delta State — boutique architectural suites, bespoke hospitality, and direct stay reservations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
