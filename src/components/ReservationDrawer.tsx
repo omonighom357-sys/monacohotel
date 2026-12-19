@@ -1,13 +1,8 @@
 import { useState, useRef, useEffect, FormEvent, MouseEvent as ReactMouseEvent } from 'react';
 import { X, Minus, Plus, CheckCircle2, Calendar, Trash2 } from 'lucide-react';
-import {
-  HOTEL_INFO,
-  HOTEL_LOGO_SRC,
-  HOTEL_SPACES,
-  HotelSuite,
-  formatNaira,
-} from '../data/hotelData';
+import { HOTEL_INFO, HOTEL_SPACES, HotelSuite } from '../data/hotelData';
 import { ResilientImage } from './ResilientImage';
+import { EliteCrest } from './EliteCrest';
 import { MagneticButton } from './MagneticButton';
 import { usePrefersReducedMotion } from '../hooks/useScrollMotion';
 
@@ -18,9 +13,8 @@ export interface SavedReservation {
   checkInDate: string;
   nights: number;
   guests: number;
-  includeBreakfast: boolean;
-  includeTransfer: boolean;
-  totalAmount: number;
+  earlyCheckIn: boolean;
+  lateCheckout: boolean;
   guestName: string;
   guestPhone: string;
   guestEmail: string;
@@ -34,13 +28,13 @@ interface ReservationDrawerProps {
   selectedSuite: HotelSuite;
   nights: number;
   guests: number;
-  includeBreakfast: boolean;
-  includeTransfer: boolean;
+  earlyCheckIn: boolean;
+  lateCheckout: boolean;
   onSelectSuite: (suite: HotelSuite) => void;
   onChangeNights: (nights: number) => void;
   onChangeGuests: (guests: number) => void;
-  onToggleBreakfast: () => void;
-  onToggleTransfer: () => void;
+  onToggleEarlyCheckIn: () => void;
+  onToggleLateCheckout: () => void;
   savedReservation: SavedReservation | null;
   onConfirmReservation: (reservation: SavedReservation) => void;
   onClearReservation: () => void;
@@ -52,13 +46,13 @@ export function ReservationDrawer({
   selectedSuite,
   nights,
   guests,
-  includeBreakfast,
-  includeTransfer,
+  earlyCheckIn,
+  lateCheckout,
   onSelectSuite,
   onChangeNights,
   onChangeGuests,
-  onToggleBreakfast,
-  onToggleTransfer,
+  onToggleEarlyCheckIn,
+  onToggleLateCheckout,
   savedReservation,
   onConfirmReservation,
   onClearReservation,
@@ -89,11 +83,6 @@ export function ReservationDrawer({
   const bookableSuites = HOTEL_SPACES.filter((s) => s.bookable);
   const activeSuite = selectedSuite.bookable ? selectedSuite : bookableSuites[0];
 
-  const staySubtotal = activeSuite.nightlyRate * nights;
-  const breakfastTotal = includeBreakfast ? 12000 * nights * guests : 0;
-  const transferTotal = includeTransfer ? 18000 : 0;
-  const totalAmount = staySubtotal + breakfastTotal + transferTotal;
-
   const handleConfirm = (e: FormEvent) => {
     e.preventDefault();
     if (!guestName.trim()) {
@@ -115,15 +104,14 @@ export function ReservationDrawer({
 
     setFormError('');
     const reservation: SavedReservation = {
-      reference: `MLH-${Math.floor(100000 + Math.random() * 900000)}`,
+      reference: `ELT-${Math.floor(100000 + Math.random() * 900000)}`,
       suiteId: activeSuite.id,
       suiteName: activeSuite.name,
       checkInDate,
       nights,
       guests,
-      includeBreakfast,
-      includeTransfer,
-      totalAmount,
+      earlyCheckIn,
+      lateCheckout,
       guestName: guestName.trim(),
       guestPhone: guestPhone.trim(),
       guestEmail: guestEmail.trim(),
@@ -133,7 +121,6 @@ export function ReservationDrawer({
     onConfirmReservation(reservation);
   };
 
-  // Interactive 3D Keycard Tilt & Cursor Glare on Desktop
   const handleKeycardMove = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (reducedMotion || !keycardRef.current) return;
     if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return;
@@ -169,31 +156,24 @@ export function ReservationDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-xs animate-drawer-backdrop"
+      className="fixed inset-0 z-50 flex justify-end bg-black/72 backdrop-blur-xs animate-drawer-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Reserve your stay at Monaco Luxe Hotel"
+      aria-label="Reserve your stay at Elite Hotel"
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <aside className="relative z-10 w-full max-w-lg h-full bg-[#F7F5F0] text-[#0B1210] shadow-2xl border-l border-[#0B1210]/15 flex flex-col animate-drawer-slide">
-        {/* Drawer Header with Official Crest Logo */}
-        <div className="px-6 py-5 border-b border-[#0B1210]/10 flex items-center justify-between bg-white">
+      <aside className="relative z-10 w-full max-w-lg h-full bg-[#F5F6F7] text-[#0E1214] shadow-2xl border-l border-[#0E1214]/15 flex flex-col animate-drawer-slide">
+        {/* Drawer Header with Elite Hotel Crest */}
+        <div className="px-6 py-5 border-b border-[#0E1214]/10 flex items-center justify-between bg-white">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-full overflow-hidden border border-[#C69C53]/70 bg-[#FAF7F0] shrink-0">
-              <ResilientImage
-                src={HOTEL_LOGO_SRC}
-                alt="Monaco Luxe Hotel Crest"
-                title="Monaco Luxe Hotel"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <EliteCrest className="w-11 h-11 shrink-0" />
             <div>
-              <span className="text-xs text-[#8C6A2E] font-medium block">
+              <span className="text-xs text-[#8C6D32] font-medium block">
                 {HOTEL_INFO.name}
               </span>
-              <h2 className="font-display text-2xl font-semibold text-[#0B1210]">
-                {savedReservation ? 'Confirmed Stay Pass' : 'Suite Reservation'}
+              <h2 className="font-display text-2xl font-semibold text-[#0E1214]">
+                {savedReservation ? 'Confirmed Stay Pass' : 'Room Reservation'}
               </h2>
             </div>
           </div>
@@ -201,7 +181,7 @@ export function ReservationDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close reservation drawer"
-            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[#0B1210]/15 text-[#0B1210] hover:bg-[#F7F5F0] hover:rotate-90 transition-all duration-300 cursor-pointer"
+            className="w-10 h-10 flex items-center justify-center rounded-lg border border-[#0E1214]/15 text-[#0E1214] hover:bg-[#F5F6F7] hover:rotate-90 transition-all duration-300 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -211,27 +191,20 @@ export function ReservationDrawer({
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {savedReservation ? (
             <div className="space-y-6">
-              {/* Digital Obsidian & Gold Keycard Pass with Interactive 3D Tilt & Spotlight */}
+              {/* Digital Charcoal & Gold Keycard Pass */}
               <div
                 ref={keycardRef}
                 onMouseMove={handleKeycardMove}
                 onMouseLeave={handleKeycardLeave}
                 style={staggerStyle(60)}
-                className="card-spotlight relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#121F1A] via-[#0B1210] to-[#080C0B] text-[#F7F5F0] p-6 border border-[#C69C53]/40 shadow-xl sheen-sweep transition-transform duration-300 ease-out will-change-transform"
+                className="card-spotlight relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1D2429] via-[#101417] to-[#080A0C] text-[#F5F6F7] p-6 border border-[#C9A45C]/40 shadow-xl sheen-sweep transition-transform duration-300 ease-out will-change-transform"
               >
                 <div className="relative z-10 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full overflow-hidden border border-[#C69C53] bg-[#FAF7F0] shrink-0">
-                      <ResilientImage
-                        src={HOTEL_LOGO_SRC}
-                        alt="Monaco Luxe Hotel"
-                        title="Monaco Luxe Hotel"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                    <EliteCrest className="w-12 h-12 shrink-0" />
                     <div>
-                      <span className="text-[11px] text-[#C69C53] font-medium block">
-                        Guest Keycard Pass
+                      <span className="text-[11px] text-[#C9A45C] font-medium block">
+                        Guest Stay Pass
                       </span>
                       <span className="font-display text-xl font-semibold">
                         {HOTEL_INFO.name}
@@ -239,19 +212,19 @@ export function ReservationDrawer({
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] text-[#F7F5F0]/60 block">Reference</span>
-                    <span className="font-mono-tabular text-xs font-semibold text-[#C69C53]">
+                    <span className="text-[11px] text-[#F5F6F7]/60 block">Reference</span>
+                    <span className="font-mono-tabular text-xs font-semibold text-[#C9A45C]">
                       {savedReservation.reference}
                     </span>
                   </div>
                 </div>
 
                 <div className="relative z-10 pt-4 space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-[#C69C53]">
+                  <div className="flex items-center gap-2 text-xs text-[#C9A45C]">
                     <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                    <span>Reservation Confirmed</span>
+                    <span>Reservation Request Logged</span>
                   </div>
-                  <h3 className="font-display text-2xl font-semibold text-[#F7F5F0]">
+                  <h3 className="font-display text-2xl font-semibold text-[#F5F6F7]">
                     {savedReservation.suiteName}
                   </h3>
                 </div>
@@ -259,55 +232,63 @@ export function ReservationDrawer({
 
               <div
                 style={staggerStyle(140)}
-                className="bg-white border border-[#0B1210]/12 rounded-xl p-6 space-y-4"
+                className="bg-white border border-[#0E1214]/12 rounded-xl p-6 space-y-4"
               >
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-xs text-[#0B1210]/55 block">Guest</span>
-                    <span className="font-medium text-[#0B1210]">{savedReservation.guestName}</span>
+                    <span className="text-xs text-[#0E1214]/55 block">Guest</span>
+                    <span className="font-medium text-[#0E1214]">{savedReservation.guestName}</span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1210]/55 block">Phone</span>
-                    <span className="font-mono-tabular font-medium text-[#0B1210]">
+                    <span className="text-xs text-[#0E1214]/55 block">Phone</span>
+                    <span className="font-mono-tabular font-medium text-[#0E1214]">
                       {savedReservation.guestPhone}
                     </span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1210]/55 block">Check-in</span>
-                    <span className="font-mono-tabular font-medium text-[#0B1210]">
+                    <span className="text-xs text-[#0E1214]/55 block">Check-in</span>
+                    <span className="font-mono-tabular font-medium text-[#0E1214]">
                       {savedReservation.checkInDate} · {HOTEL_INFO.checkIn}
                     </span>
                   </div>
                   <div>
-                    <span className="text-xs text-[#0B1210]/55 block">Duration</span>
-                    <span className="font-mono-tabular font-medium text-[#0B1210]">
+                    <span className="text-xs text-[#0E1214]/55 block">Duration</span>
+                    <span className="font-mono-tabular font-medium text-[#0E1214]">
                       {savedReservation.nights} {savedReservation.nights === 1 ? 'Night' : 'Nights'} ·{' '}
                       {savedReservation.guests} {savedReservation.guests === 1 ? 'Guest' : 'Guests'}
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#0B1210]/10 flex items-center justify-between">
-                  <span className="text-xs text-[#0B1210]/65">
+                <div className="pt-4 border-t border-[#0E1214]/10 flex items-center justify-between text-xs text-[#0E1214]/70">
+                  <span>
                     {savedReservation.paymentMethod === 'arrival'
                       ? 'Pay on Arrival at Reception'
-                      : 'Bank Transfer Upon Arrival Check-in'}
+                      : 'Bank Transfer Confirmed by Desk'}
                   </span>
-                  <span className="font-mono-tabular text-xl font-semibold text-[#0B1210]">
-                    {formatNaira(savedReservation.totalAmount)}
-                  </span>
+                  <span className="font-medium text-[#0E1214]">Rate confirmed at check-in</span>
                 </div>
               </div>
 
               <div
                 style={staggerStyle(210)}
-                className="bg-[#ECE8DF] rounded-xl p-5 text-xs text-[#0B1210]/80 space-y-1.5"
+                className="bg-[#E8EBEE] rounded-xl p-5 text-xs text-[#0E1214]/80 space-y-1.5"
               >
-                <p className="font-semibold text-[#0B1210]">Arrival Address</p>
+                <p className="font-semibold text-[#0E1214]">Next Step</p>
                 <p>
-                  {HOTEL_INFO.streetAddress}, {HOTEL_INFO.locality}
+                  Present reference <span className="font-mono-tabular font-semibold">{savedReservation.reference}</span> at the {HOTEL_INFO.name} front desk upon arrival.
                 </p>
-                <p>Present reference {savedReservation.reference} at the Ekete Inland front desk.</p>
+                {(savedReservation.earlyCheckIn || savedReservation.lateCheckout) && (
+                  <p className="text-[#0E1214]/65">
+                    Preferences noted:{' '}
+                    {[
+                      savedReservation.earlyCheckIn && 'Early Check-in',
+                      savedReservation.lateCheckout && 'Late Checkout',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                )}
               </div>
 
               <div style={staggerStyle(270)} className="flex items-center justify-between gap-3">
@@ -317,12 +298,12 @@ export function ReservationDrawer({
                   className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#9B1C1C] bg-white border border-[#9B1C1C]/25 rounded-lg hover:bg-[#FEF2F2] active:scale-[0.98] transition-all cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Modify or Cancel Booking</span>
+                  <span>Modify or Cancel</span>
                 </button>
                 <MagneticButton
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2.5 text-xs font-semibold bg-[#0B1210] text-[#F7F5F0] rounded-lg hover:bg-[#192823] active:scale-[0.98] transition-colors cursor-pointer"
+                  className="px-5 py-2.5 text-xs font-semibold bg-[#0E1214] text-[#F5F6F7] rounded-lg hover:bg-[#1E262C] active:scale-[0.98] transition-colors cursor-pointer"
                 >
                   Done
                 </MagneticButton>
@@ -330,12 +311,12 @@ export function ReservationDrawer({
             </div>
           ) : (
             <form onSubmit={handleConfirm} className="space-y-6" noValidate>
-              {/* Suite Preview & Switcher */}
+              {/* Suite Preview */}
               <div
                 style={staggerStyle(60)}
-                className="bg-white border border-[#0B1210]/10 rounded-xl p-4 flex items-center gap-4 shadow-xs"
+                className="bg-white border border-[#0E1214]/10 rounded-xl p-4 flex items-center gap-4 shadow-xs"
               >
-                <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-[#14201C]">
+                <div className="w-24 h-16 rounded-lg overflow-hidden shrink-0 bg-[#192025]">
                   <ResilientImage
                     key={activeSuite.id}
                     src={activeSuite.image}
@@ -345,54 +326,57 @@ export function ReservationDrawer({
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <label htmlFor="drawer-suite-select" className="text-xs text-[#0B1210]/55 block">
-                    Selected Suite
-                  </label>
-                  <select
-                    id="drawer-suite-select"
-                    value={activeSuite.id}
-                    onChange={(e) => {
-                      const next = bookableSuites.find((s) => s.id === e.target.value);
-                      if (next) onSelectSuite(next);
-                    }}
-                    className="mt-1 w-full text-sm font-semibold text-[#0B1210] bg-transparent border-b border-[#0B1210]/20 pb-1 focus:outline-none focus:border-[#0B1210] cursor-pointer"
-                  >
-                    {bookableSuites.map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name} ({formatNaira(s.nightlyRate)}/night)
-                      </option>
-                    ))}
-                  </select>
+                  <span className="text-xs text-[#0E1214]/55 block">Selected Suite</span>
+                  {bookableSuites.length > 1 ? (
+                    <select
+                      id="drawer-suite-select"
+                      value={activeSuite.id}
+                      onChange={(e) => {
+                        const next = bookableSuites.find((s) => s.id === e.target.value);
+                        if (next) onSelectSuite(next);
+                      }}
+                      className="mt-1 w-full text-sm font-semibold text-[#0E1214] bg-transparent border-b border-[#0E1214]/20 pb-1 focus:outline-none focus:border-[#0E1214] cursor-pointer"
+                    >
+                      {bookableSuites.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <p className="font-display text-lg font-semibold text-[#0E1214] mt-0.5 truncate">
+                      {activeSuite.name}
+                    </p>
+                  )}
+                  <span className="text-[11px] text-[#8C6D32]">{activeSuite.bedType}</span>
                 </div>
               </div>
 
               {/* Dates & Steppers */}
               <div style={staggerStyle(120)} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label htmlFor="checkin-date" className="block text-xs font-medium text-[#0B1210]/75 mb-1">
+                  <label htmlFor="checkin-date" className="block text-xs font-medium text-[#0E1214]/75 mb-1">
                     Check-in Date
                   </label>
-                  <div>
-                    <input
-                      id="checkin-date"
-                      type="date"
-                      min={todayIso}
-                      value={checkInDate}
-                      onChange={(e) => setCheckInDate(e.target.value)}
-                      className="w-full px-3 py-2 text-xs font-mono-tabular bg-white border border-[#0B1210]/15 rounded-lg text-[#0B1210] focus:outline-none focus:border-[#0B1210] transition-colors"
-                    />
-                  </div>
+                  <input
+                    id="checkin-date"
+                    type="date"
+                    min={todayIso}
+                    value={checkInDate}
+                    onChange={(e) => setCheckInDate(e.target.value)}
+                    className="w-full px-3 py-2 text-xs font-mono-tabular bg-white border border-[#0E1214]/15 rounded-lg text-[#0E1214] focus:outline-none focus:border-[#0E1214] transition-colors"
+                  />
                 </div>
 
                 <div>
-                  <span className="block text-xs font-medium text-[#0B1210]/75 mb-1">Nights</span>
-                  <div className="flex items-center justify-between px-2.5 py-1.5 bg-white border border-[#0B1210]/15 rounded-lg">
+                  <span className="block text-xs font-medium text-[#0E1214]/75 mb-1">Nights</span>
+                  <div className="flex items-center justify-between px-2.5 py-1.5 bg-white border border-[#0E1214]/15 rounded-lg">
                     <button
                       type="button"
                       onClick={() => onChangeNights(Math.max(1, nights - 1))}
                       disabled={nights <= 1}
                       aria-label="Decrease nights"
-                      className="p-1 text-[#0B1210] disabled:opacity-35 active:scale-90 transition-transform cursor-pointer"
+                      className="p-1 text-[#0E1214] disabled:opacity-35 active:scale-90 transition-transform cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -404,7 +388,7 @@ export function ReservationDrawer({
                       onClick={() => onChangeNights(Math.min(14, nights + 1))}
                       disabled={nights >= 14}
                       aria-label="Increase nights"
-                      className="p-1 text-[#0B1210] disabled:opacity-35 active:scale-90 transition-transform cursor-pointer"
+                      className="p-1 text-[#0E1214] disabled:opacity-35 active:scale-90 transition-transform cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -412,14 +396,14 @@ export function ReservationDrawer({
                 </div>
 
                 <div>
-                  <span className="block text-xs font-medium text-[#0B1210]/75 mb-1">Guests</span>
-                  <div className="flex items-center justify-between px-2.5 py-1.5 bg-white border border-[#0B1210]/15 rounded-lg">
+                  <span className="block text-xs font-medium text-[#0E1214]/75 mb-1">Guests</span>
+                  <div className="flex items-center justify-between px-2.5 py-1.5 bg-white border border-[#0E1214]/15 rounded-lg">
                     <button
                       type="button"
                       onClick={() => onChangeGuests(Math.max(1, guests - 1))}
                       disabled={guests <= 1}
                       aria-label="Decrease guests"
-                      className="p-1 text-[#0B1210] disabled:opacity-35 active:scale-90 transition-transform cursor-pointer"
+                      className="p-1 text-[#0E1214] disabled:opacity-35 active:scale-90 transition-transform cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
@@ -431,7 +415,7 @@ export function ReservationDrawer({
                       onClick={() => onChangeGuests(Math.min(activeSuite.maxGuests, guests + 1))}
                       disabled={guests >= activeSuite.maxGuests}
                       aria-label="Increase guests"
-                      className="p-1 text-[#0B1210] disabled:opacity-35 active:scale-90 transition-transform cursor-pointer"
+                      className="p-1 text-[#0E1214] disabled:opacity-35 active:scale-90 transition-transform cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -439,44 +423,44 @@ export function ReservationDrawer({
                 </div>
               </div>
 
-              {/* Add-on Toggles */}
+              {/* Stay Preferences */}
               <div style={staggerStyle(175)} className="space-y-2">
-                <span className="block text-xs font-medium text-[#0B1210]/75">Stay Extras</span>
+                <span className="block text-xs font-medium text-[#0E1214]/75">Arrival Preferences</span>
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={onToggleBreakfast}
+                    onClick={onToggleEarlyCheckIn}
                     className={`px-3 py-2 text-xs font-medium rounded-lg border transition-all duration-200 active:scale-[0.97] cursor-pointer ${
-                      includeBreakfast
-                        ? 'bg-[#0B1210] text-[#F7F5F0] border-[#0B1210]'
-                        : 'bg-white text-[#0B1210]/80 border-[#0B1210]/15 hover:border-[#0B1210]/45'
+                      earlyCheckIn
+                        ? 'bg-[#0E1214] text-[#F5F6F7] border-[#0E1214]'
+                        : 'bg-white text-[#0E1214]/80 border-[#0E1214]/15 hover:border-[#0E1214]/45'
                     }`}
                   >
-                    {includeBreakfast ? 'Breakfast Included' : '+ Breakfast (₦12,000/guest/night)'}
+                    {earlyCheckIn ? 'Early Check-in Requested' : '+ Request Early Check-in'}
                   </button>
                   <button
                     type="button"
-                    onClick={onToggleTransfer}
+                    onClick={onToggleLateCheckout}
                     className={`px-3 py-2 text-xs font-medium rounded-lg border transition-all duration-200 active:scale-[0.97] cursor-pointer ${
-                      includeTransfer
-                        ? 'bg-[#0B1210] text-[#F7F5F0] border-[#0B1210]'
-                        : 'bg-white text-[#0B1210]/80 border-[#0B1210]/15 hover:border-[#0B1210]/45'
+                      lateCheckout
+                        ? 'bg-[#0E1214] text-[#F5F6F7] border-[#0E1214]'
+                        : 'bg-white text-[#0E1214]/80 border-[#0E1214]/15 hover:border-[#0E1214]/45'
                     }`}
                   >
-                    {includeTransfer ? 'Warri Pickup Added' : '+ Warri Pickup (₦18,000)'}
+                    {lateCheckout ? 'Late Checkout Requested' : '+ Request Late Checkout'}
                   </button>
                 </div>
               </div>
 
               {/* Guest Details */}
-              <div style={staggerStyle(225)} className="space-y-3 pt-2 border-t border-[#0B1210]/10">
-                <span className="block text-xs font-medium text-[#0B1210]/75">Guest Information</span>
+              <div style={staggerStyle(225)} className="space-y-3 pt-2 border-t border-[#0E1214]/10">
+                <span className="block text-xs font-medium text-[#0E1214]/75">Guest Information</span>
                 <input
                   type="text"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder="Full Name *"
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#0B1210]/15 rounded-lg text-[#0B1210] placeholder:text-[#0B1210]/40 focus:outline-none focus:border-[#0B1210] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#0E1214]/15 rounded-lg text-[#0E1214] placeholder:text-[#0E1214]/40 focus:outline-none focus:border-[#0E1214] transition-colors"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
@@ -484,14 +468,14 @@ export function ReservationDrawer({
                     value={guestPhone}
                     onChange={(e) => setGuestPhone(e.target.value)}
                     placeholder="Phone Number *"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#0B1210]/15 rounded-lg text-[#0B1210] placeholder:text-[#0B1210]/40 focus:outline-none focus:border-[#0B1210] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#0E1214]/15 rounded-lg text-[#0E1214] placeholder:text-[#0E1214]/40 focus:outline-none focus:border-[#0E1214] transition-colors"
                   />
                   <input
                     type="email"
                     value={guestEmail}
                     onChange={(e) => setGuestEmail(e.target.value)}
                     placeholder="Email Address *"
-                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#0B1210]/15 rounded-lg text-[#0B1210] placeholder:text-[#0B1210]/40 focus:outline-none focus:border-[#0B1210] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#0E1214]/15 rounded-lg text-[#0E1214] placeholder:text-[#0E1214]/40 focus:outline-none focus:border-[#0E1214] transition-colors"
                   />
                 </div>
 
@@ -502,8 +486,8 @@ export function ReservationDrawer({
                     onClick={() => setPaymentMethod('arrival')}
                     className={`px-3 py-2 text-xs font-medium rounded-lg border transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                       paymentMethod === 'arrival'
-                        ? 'bg-[#0B1210] text-[#F7F5F0] border-[#0B1210]'
-                        : 'bg-white text-[#0B1210]/75 border-[#0B1210]/15 hover:border-[#0B1210]/45'
+                        ? 'bg-[#0E1214] text-[#F5F6F7] border-[#0E1214]'
+                        : 'bg-white text-[#0E1214]/75 border-[#0E1214]/15 hover:border-[#0E1214]/45'
                     }`}
                   >
                     Pay at Front Desk
@@ -513,52 +497,34 @@ export function ReservationDrawer({
                     onClick={() => setPaymentMethod('transfer')}
                     className={`px-3 py-2 text-xs font-medium rounded-lg border transition-all duration-200 active:scale-[0.98] cursor-pointer ${
                       paymentMethod === 'transfer'
-                        ? 'bg-[#0B1210] text-[#F7F5F0] border-[#0B1210]'
-                        : 'bg-white text-[#0B1210]/75 border-[#0B1210]/15 hover:border-[#0B1210]/45'
+                        ? 'bg-[#0E1214] text-[#F5F6F7] border-[#0E1214]'
+                        : 'bg-white text-[#0E1214]/75 border-[#0E1214]/15 hover:border-[#0E1214]/45'
                     }`}
                   >
-                    Instant Bank Transfer
+                    Bank Transfer
                   </button>
                 </div>
               </div>
 
-              {/* Itemized Summary */}
+              {/* Stay Summary */}
               <div
                 style={staggerStyle(275)}
-                className="bg-white border border-[#0B1210]/10 rounded-xl p-4 space-y-2 text-xs"
+                className="bg-white border border-[#0E1214]/10 rounded-xl p-4 space-y-2 text-xs"
               >
-                <div className="flex justify-between text-[#0B1210]/75">
-                  <span>
-                    {activeSuite.name} × {nights} {nights === 1 ? 'night' : 'nights'}
-                  </span>
-                  <span className="font-mono-tabular font-medium text-[#0B1210]">
-                    {formatNaira(staySubtotal)}
+                <div className="flex justify-between text-[#0E1214]/75">
+                  <span>Suite</span>
+                  <span className="font-medium text-[#0E1214]">{activeSuite.name}</span>
+                </div>
+                <div className="flex justify-between text-[#0E1214]/75">
+                  <span>Stay Duration</span>
+                  <span className="font-mono-tabular font-medium text-[#0E1214]">
+                    {nights} {nights === 1 ? 'night' : 'nights'} · {guests}{' '}
+                    {guests === 1 ? 'guest' : 'guests'}
                   </span>
                 </div>
-                {includeBreakfast && (
-                  <div className="flex justify-between text-[#0B1210]/75 animate-metric-swap">
-                    <span>Morning Breakfast ({guests} guests)</span>
-                    <span className="font-mono-tabular font-medium text-[#0B1210]">
-                      {formatNaira(breakfastTotal)}
-                    </span>
-                  </div>
-                )}
-                {includeTransfer && (
-                  <div className="flex justify-between text-[#0B1210]/75 animate-metric-swap">
-                    <span>Warri / Airport Pickup</span>
-                    <span className="font-mono-tabular font-medium text-[#0B1210]">
-                      {formatNaira(transferTotal)}
-                    </span>
-                  </div>
-                )}
-                <div className="pt-2 border-t border-[#0B1210]/10 flex justify-between items-baseline">
-                  <span className="text-sm font-semibold text-[#0B1210]">Total Estimate</span>
-                  <span
-                    key={totalAmount}
-                    className="font-mono-tabular text-xl font-semibold text-[#0B1210] animate-metric-swap"
-                  >
-                    {formatNaira(totalAmount)}
-                  </span>
+                <div className="pt-2 border-t border-[#0E1214]/10 flex justify-between items-center text-[#0E1214]/70">
+                  <span>Nightly Rate</span>
+                  <span className="font-medium text-[#0E1214]">Confirmed by Front Desk</span>
                 </div>
               </div>
 
@@ -571,10 +537,10 @@ export function ReservationDrawer({
               <div style={staggerStyle(320)}>
                 <MagneticButton
                   type="submit"
-                  className="w-full py-3.5 px-6 text-sm font-semibold bg-[#0B1210] text-[#F7F5F0] rounded-lg hover:bg-[#192823] transition-colors cursor-pointer flex items-center justify-center gap-2 sheen-sweep relative overflow-hidden active:scale-[0.99]"
+                  className="w-full py-3.5 px-6 text-sm font-semibold bg-[#0E1214] text-[#F5F6F7] rounded-lg hover:bg-[#1E262C] transition-colors cursor-pointer flex items-center justify-center gap-2 sheen-sweep relative overflow-hidden active:scale-[0.99]"
                 >
-                  <Calendar className="w-4 h-4 text-[#C69C53]" aria-hidden="true" />
-                  <span>Confirm Reservation · {formatNaira(totalAmount)}</span>
+                  <Calendar className="w-4 h-4 text-[#C9A45C]" aria-hidden="true" />
+                  <span>Confirm Stay Request</span>
                 </MagneticButton>
               </div>
             </form>

@@ -14,15 +14,15 @@ export function ResilientImage({ src, alt, title, className = '' }: ResilientIma
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#14201C] to-[#0B1210] text-[#F7F5F0] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#1C2328] to-[#0E1214] text-[#F5F6F7] p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Building2 className="w-8 h-8 text-[#C69C53] mb-3" strokeWidth={1.5} />
-        <span className="font-display text-lg tracking-wide text-[#F7F5F0]">
-          {title || 'Monaco Luxe Hotel'}
+        <Building2 className="w-8 h-8 text-[#C9A45C] mb-3" strokeWidth={1.5} />
+        <span className="font-display text-lg tracking-wide text-[#F5F6F7]">
+          {title || 'Elite Hotel'}
         </span>
-        <span className="text-xs text-[#F7F5F0]/60 mt-1">Ekete Inland · Ovwian</span>
+        <span className="text-xs text-[#F5F6F7]/60 mt-1">Signature Residence</span>
       </div>
     );
   }

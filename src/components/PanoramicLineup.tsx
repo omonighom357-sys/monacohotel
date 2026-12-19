@@ -2,16 +2,16 @@ import { useRef, MouseEvent as ReactMouseEvent } from 'react';
 import {
   ArrowDownUp,
   ArrowRight,
-  Zap,
-  Wifi,
-  Utensils,
+  BedDouble,
+  Wind,
   Tv,
   Car,
-  Shirt,
   ShieldCheck,
-  Plane,
+  Sparkles,
+  DoorClosed,
+  Clock,
 } from 'lucide-react';
-import { HOTEL_SPACES, HotelSuite, formatNaira } from '../data/hotelData';
+import { HOTEL_INFO, HOTEL_SPACES, HotelSuite } from '../data/hotelData';
 import { ResilientImage } from './ResilientImage';
 import { RevealOnScroll } from './RevealOnScroll';
 import { AnimatedText } from './AnimatedText';
@@ -26,17 +26,17 @@ interface PanoramicLineupProps {
 }
 
 const AMENITY_ROW_TOP = [
-  { icon: Zap, label: '24/7 Uninterrupted Power' },
-  { icon: Wifi, label: 'High-Speed Fiber Wi-Fi' },
-  { icon: Utensils, label: 'In-Suite Dining Service' },
-  { icon: Tv, label: 'Smart TV & Climate Control' },
+  { icon: BedDouble, label: 'King Bed & Crisp White Linens' },
+  { icon: Wind, label: 'Split Air Conditioning' },
+  { icon: DoorClosed, label: 'Private En-Suite Bathroom' },
+  { icon: Tv, label: 'In-Room Entertainment' },
 ];
 
 const AMENITY_ROW_BOTTOM = [
-  { icon: Car, label: 'Gated Courtyard Parking' },
-  { icon: Shirt, label: 'Housekeeping & Laundry' },
-  { icon: ShieldCheck, label: '24-Hour Front Desk Security' },
-  { icon: Plane, label: 'Warri Airport Transfer' },
+  { icon: Car, label: 'Paved Courtyard Parking' },
+  { icon: Sparkles, label: 'Checkered Marble Interiors' },
+  { icon: Clock, label: '24-Hour Front Desk' },
+  { icon: ShieldCheck, label: 'Gated Private Residence' },
 ];
 
 export function PanoramicLineup({
@@ -62,21 +62,21 @@ export function PanoramicLineup({
     <section
       ref={sectionRef}
       id="panoramic-lineup"
-      className="w-full bg-[#F7F5F0] text-[#0B1210] py-20 lg:py-28 px-4 sm:px-8 lg:px-12 border-b border-[#0B1210]/10 overflow-hidden"
+      className="w-full bg-[#F5F6F7] text-[#0E1214] py-20 lg:py-28 px-4 sm:px-8 lg:px-12 border-b border-[#0E1214]/10 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#0B1210]/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#0E1214]/10">
           <div>
             <RevealOnScroll variant="fade-left" durationMs={700}>
-              <p className="text-xs text-[#8C6A2E] font-medium tracking-wide">
-                Bidirectional Collection · Monaco Luxe Hotel
+              <p className="text-xs text-[#8C6D32] font-medium tracking-wide">
+                Curated Spaces · {HOTEL_INFO.name}
               </p>
             </RevealOnScroll>
             <AnimatedText
               as="h2"
-              text="Every suite, courtyard, and vantage point in one sweep."
-              className="font-display font-semibold tracking-tight text-[#0B1210] mt-2 leading-[1.08]"
-              style={{ fontSize: 'clamp(2rem, 3.6vw, 3.25rem)', textWrap: 'balance' }}
+              text="Executive interiors and bold slate architecture in one glance."
+              className="font-display font-semibold tracking-tight text-[#0E1214] mt-2 leading-[1.08]"
+              style={{ fontSize: 'clamp(2rem, 3.5vw, 3.2rem)', textWrap: 'balance' }}
               staggerMs={38}
             />
           </div>
@@ -85,32 +85,34 @@ export function PanoramicLineup({
             <MagneticButton
               type="button"
               onClick={onReverseFlow}
-              className="group inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium bg-white text-[#0B1210] border border-[#0B1210]/15 rounded-lg hover:border-[#0B1210]/50 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium bg-white text-[#0E1214] border border-[#0E1214]/15 rounded-lg hover:border-[#0E1214]/50 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
             >
               <ArrowDownUp
-                className="w-3.5 h-3.5 text-[#8C6A2E] transition-transform duration-300 group-hover:rotate-180"
+                className="w-3.5 h-3.5 text-[#8C6D32] transition-transform duration-300 group-hover:rotate-180"
                 aria-hidden="true"
               />
               <span>
                 {flowDirection === 'down'
-                  ? 'Reverse Upward to Entrance'
-                  : 'Continue Downward to Location'}
+                  ? 'Return Upward to Doors'
+                  : 'Continue to Concierge'}
               </span>
             </MagneticButton>
           </RevealOnScroll>
         </div>
 
-        {/* 5-Column Museum Runway Lineup with Alternating Vertical Scroll Parallax & Clip-Path Reveals */}
-        <div className="group/runway mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        {/* Balanced 3×2 Suites & Residence Showcase */}
+        <div className="group/runway mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {HOTEL_SPACES.map((space, idx) => {
             const isSelected = space.id === selectedSuiteId;
             const parallaxClass =
               idx % 2 === 0 ? 'scroll-parallax-even' : 'scroll-parallax-odd';
+            const revealVariant =
+              idx % 3 === 0 ? 'clip-left' : idx % 3 === 1 ? 'clip-up' : 'clip-right';
             return (
               <div key={space.id} className={parallaxClass}>
                 <RevealOnScroll
-                  variant="clip-up"
-                  delayMs={idx * 75}
+                  variant={revealVariant}
+                  delayMs={idx * 70}
                   durationMs={880}
                   className="h-full"
                 >
@@ -118,42 +120,56 @@ export function PanoramicLineup({
                     type="button"
                     onClick={() => onSelectSuite(space)}
                     onMouseMove={handleCardMove}
-                    className={`card-spotlight group w-full h-full text-left rounded-xl overflow-hidden border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer flex flex-col bg-white group-hover/runway:opacity-75 hover:!opacity-100 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(11,18,16,0.13)] ${
+                    className={`card-spotlight group w-full h-full text-left rounded-2xl overflow-hidden border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer flex flex-col bg-white group-hover/runway:opacity-80 hover:!opacity-100 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(14,18,20,0.12)] ${
                       isSelected
-                        ? 'border-[#0B1210] shadow-md'
-                        : 'border-[#0B1210]/10 hover:border-[#C69C53]'
+                        ? 'border-[#0E1214] shadow-md'
+                        : 'border-[#0E1214]/12 hover:border-[#C9A45C]'
                     }`}
                   >
-                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#14201C]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#192025]">
                       <ResilientImage
                         src={space.image}
                         alt={space.name}
                         title={space.name}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                      <span className="absolute bottom-3 left-3 font-mono-tabular text-[11px] text-[#F7F5F0]/90 transition-transform duration-300 group-hover:translate-x-0.5">
-                        {space.code}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/68 via-transparent to-transparent" />
+                      <span className="absolute bottom-3 left-4 font-mono-tabular text-[11px] text-[#F5F6F7]/92">
+                        {space.code} · {space.category}
                       </span>
                     </div>
 
-                    <div className="p-4 flex-1 flex flex-col justify-between gap-3 relative z-10">
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-4 relative z-10">
                       <div>
-                        <span className="text-[11px] text-[#0B1210]/55 block">
-                          {space.category}
-                        </span>
-                        <h3 className="font-display text-lg font-semibold text-[#0B1210] mt-0.5 leading-snug group-hover:text-[#8C6A2E] transition-colors">
+                        <h3 className="font-display text-2xl font-semibold text-[#0E1214] leading-snug group-hover:text-[#8C6D32] transition-colors">
                           {space.name}
                         </h3>
+                        <p className="text-sm text-[#0E1214]/70 mt-2 leading-relaxed line-clamp-3">
+                          {space.description}
+                        </p>
+
+                        {/* Material Palette Swatches inspired by each Elite Hotel space */}
+                        <div className="mt-4 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[11px] text-[#0E1214]/65">
+                          {space.finishes.map((swatch) => (
+                            <span key={swatch.label} className="inline-flex items-center gap-1.5">
+                              <span
+                                aria-hidden="true"
+                                className="w-2.5 h-2.5 rounded-full border border-[#0E1214]/15 shrink-0"
+                                style={{ backgroundColor: swatch.hex }}
+                              />
+                              <span>{swatch.label}</span>
+                            </span>
+                          ))}
+                        </div>
                       </div>
 
-                      <div className="pt-3 border-t border-[#0B1210]/10 flex items-center justify-between text-xs">
-                        <span className="font-mono-tabular font-medium text-[#0B1210]">
-                          {space.bookable ? formatNaira(space.nightlyRate) : 'Architecture'}
+                      <div className="pt-4 border-t border-[#0E1214]/10 flex items-center justify-between text-xs">
+                        <span className="font-medium text-[#0E1214]">
+                          {space.bookable ? 'Reserve Suite Now' : 'View Residence Details'}
                         </span>
-                        <span className="w-7 h-7 rounded-full bg-[#0B1210] text-[#F7F5F0] group-hover:bg-[#C69C53] group-hover:text-[#0B1210] group-hover:scale-110 flex items-center justify-center transition-all duration-300 shrink-0">
+                        <span className="w-8 h-8 rounded-full bg-[#0E1214] text-[#F5F6F7] group-hover:bg-[#C9A45C] group-hover:text-[#0E1214] group-hover:scale-110 flex items-center justify-center transition-all duration-300 shrink-0">
                           <ArrowRight
-                            className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                            className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5"
                             aria-hidden="true"
                           />
                         </span>
@@ -168,7 +184,7 @@ export function PanoramicLineup({
 
         {/* Dual Opposing-Direction & Scroll-Reactive Amenities Ribbon */}
         <RevealOnScroll variant="clip-center" delayMs={140} durationMs={860}>
-          <div className="mt-14 marquee-wrapper relative overflow-hidden rounded-xl bg-white border border-[#0B1210]/12 shadow-sm divide-y divide-[#0B1210]/8">
+          <div className="mt-14 marquee-wrapper relative overflow-hidden rounded-xl bg-white border border-[#0E1214]/12 shadow-sm divide-y divide-[#0E1214]/8">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white to-transparent z-10"
@@ -178,7 +194,6 @@ export function PanoramicLineup({
               className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white to-transparent z-10"
             />
 
-            {/* Top Track: Leftward Motion + Scroll-Linked Opposing Offset */}
             <div
               className="will-change-transform"
               style={{
@@ -194,14 +209,14 @@ export function PanoramicLineup({
                     return (
                       <div
                         key={`top-${item.label}-${idx}`}
-                        className="w-60 py-3.5 px-5 border-r border-[#0B1210]/10 flex items-center justify-center gap-2.5 shrink-0 group hover:bg-[#FAF8F4] transition-colors"
+                        className="w-64 py-3.5 px-5 border-r border-[#0E1214]/10 flex items-center justify-center gap-2.5 shrink-0 group hover:bg-[#F5F6F7] transition-colors"
                       >
                         <Icon
-                          className="w-4 h-4 text-[#0B1210]/75 group-hover:text-[#8C6A2E] group-hover:scale-110 transition-all duration-300 shrink-0"
+                          className="w-4 h-4 text-[#0E1214]/75 group-hover:text-[#8C6D32] group-hover:scale-110 transition-all duration-300 shrink-0"
                           strokeWidth={1.6}
                           aria-hidden="true"
                         />
-                        <span className="text-xs font-medium text-[#0B1210]/80 whitespace-nowrap">
+                        <span className="text-xs font-medium text-[#0E1214]/80 whitespace-nowrap">
                           {item.label}
                         </span>
                       </div>
@@ -211,7 +226,6 @@ export function PanoramicLineup({
               </div>
             </div>
 
-            {/* Bottom Track: Rightward Motion + Opposing Scroll-Linked Offset */}
             <div
               className="will-change-transform"
               style={{
@@ -231,14 +245,14 @@ export function PanoramicLineup({
                   return (
                     <div
                       key={`bottom-${item.label}-${idx}`}
-                      className="w-60 py-3.5 px-5 border-r border-[#0B1210]/10 flex items-center justify-center gap-2.5 shrink-0 group hover:bg-[#FAF8F4] transition-colors"
+                      className="w-64 py-3.5 px-5 border-r border-[#0E1214]/10 flex items-center justify-center gap-2.5 shrink-0 group hover:bg-[#F5F6F7] transition-colors"
                     >
                       <Icon
-                        className="w-4 h-4 text-[#0B1210]/75 group-hover:text-[#8C6A2E] group-hover:scale-110 transition-all duration-300 shrink-0"
+                        className="w-4 h-4 text-[#0E1214]/75 group-hover:text-[#8C6D32] group-hover:scale-110 transition-all duration-300 shrink-0"
                         strokeWidth={1.6}
                         aria-hidden="true"
                       />
-                      <span className="text-xs font-medium text-[#0B1210]/80 whitespace-nowrap">
+                      <span className="text-xs font-medium text-[#0E1214]/80 whitespace-nowrap">
                         {item.label}
                       </span>
                     </div>
