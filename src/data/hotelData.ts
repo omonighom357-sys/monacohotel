@@ -12,6 +12,7 @@ export interface HotelSuite {
   aspectClass: string;
   bedType: string;
   maxGuests: number;
+  nightlyRate: number;
   tagline: string;
   description: string;
   highlights: string[];
@@ -39,56 +40,44 @@ export interface HotelJourneyChapter {
   steps: JourneyStep[];
 }
 
+export const ADDON_PRICES = {
+  breakfastPerGuestPerNight: 12000,
+  warriPickup: 18000,
+};
+
+export function formatNaira(amount: number): string {
+  return `₦${amount.toLocaleString('en-NG')}`;
+}
+
 export const HOTEL_INFO = {
-  name: 'Elite Hotel',
-  tagline: 'Refined Slate Architecture & Serene Stays',
+  name: 'Monaco Luxe Hotel',
+  tagline: 'Boutique Architectural Suites & Bespoke Hospitality',
+  streetAddress: '5 Eseoghene Street, Behind License Office',
+  district: 'Ekete Inland, Ovwian',
+  state: 'Delta State, Nigeria',
   checkIn: '14:00',
   checkOut: '12:00',
   receptionHours: '24-Hour Front Desk',
-  exteriorImage: '/assets/aistudio/IMG-20261219-WA2016_6df28fc8.jpg',
-  interiorImage: '/assets/aistudio/IMG-20261219-WA1979_7042980d.jpg',
+  logoImage: '/assets/aistudio/IMG-20261218-WA4504_2b026221.jpg',
+  exteriorImage: '/assets/aistudio/images__38__1126c478.jpeg',
+  introVideo: '/assets/aistudio/monaco_cinema_master.mp4?v=2',
 };
 
 export const HOTEL_SPACES: HotelSuite[] = [
   {
-    id: 'executive-suite',
-    code: 'Suite 01',
-    name: 'Executive Checkered Suite',
-    category: 'Signature Accommodation',
-    image: HOTEL_INFO.interiorImage,
-    aspectClass: 'aspect-[4/3]',
-    bedType: 'King Bed · Crisp White Linen',
-    maxGuests: 2,
-    tagline:
-      'Black paneled headboard with gold inlay, checkered marble flooring, and private en-suite bath.',
-    description:
-      'Framed in bright alabaster walls and bold black-and-white checkered marble tiles, the Executive Checkered Suite centers on a wide king bed with a black paneled headboard trimmed in fine gold lines, mirrored double wardrobe storage, and a blue stained-glass en-suite doorway.',
-    highlights: [
-      'Black paneled headboard with brushed gold inlay trim',
-      'Crisp white bedding with geometric accent pillow',
-      'Black-and-white checkered marble tile flooring',
-      'Full-height mirrored double wardrobe & en-suite bath',
-    ],
-    finishes: [
-      { label: 'Obsidian Panel', hex: '#14171A' },
-      { label: 'Gold Inlay', hex: '#C9A45C' },
-      { label: 'Crisp Alabaster', hex: '#F4F6F7' },
-      { label: 'Stained Cobalt', hex: '#164B8A' },
-    ],
-    bookable: true,
-  },
-  {
     id: 'emerald-presidential',
-    code: 'Suite 02',
-    name: 'Elite Emerald Suite',
+    code: 'Suite 01',
+    name: 'Emerald Presidential Suite',
     category: 'Presidential Sanctuary',
     image: '/assets/aistudio/inpaint_text_10_54ed33a5.jpg',
     aspectClass: 'aspect-[4/3]',
     bedType: 'King Velvet',
     maxGuests: 2,
-    tagline: 'Deep emerald tufted headboard, walnut slats, and warm recessed cove lighting.',
+    nightlyRate: 85000,
+    tagline:
+      'Floor-to-ceiling deep-emerald tufted headboard, walnut slats, and curved burnt-sienna lounge.',
     description:
-      'Anchored by a towering deep-emerald tufted velvet headboard and sculptural asymmetrical mirror, the Elite Emerald Suite pairs warm recessed ceiling illumination with a curved lounge chair and stone coffee table.',
+      'Anchored by a towering deep-emerald tufted velvet headboard and sculptural asymmetrical mirror, the Emerald Presidential Suite pairs warm recessed ceiling illumination with a curved burnt-sienna lounge chair and stone coffee table.',
     highlights: [
       'Floor-to-ceiling emerald tufted headboard',
       'Curved velvet lounge & marble coffee table',
@@ -99,22 +88,24 @@ export const HOTEL_SPACES: HotelSuite[] = [
       { label: 'Emerald Velvet', hex: '#1E3A2F' },
       { label: 'Burnt Sienna', hex: '#8A4128' },
       { label: 'Warm Walnut', hex: '#7A5230' },
-      { label: 'Brushed Brass', hex: '#C9A45C' },
+      { label: 'Brushed Brass', hex: '#C69C53' },
     ],
     bookable: true,
   },
   {
     id: 'walnut-executive',
-    code: 'Suite 03',
-    name: 'Elite Walnut King',
+    code: 'Suite 02',
+    name: 'Walnut Executive Suite',
     category: 'Architectural King',
     image: '/assets/aistudio/unnamed__29__010ec6e2.webp',
     aspectClass: 'aspect-[4/3]',
     bedType: 'King Upholstered',
     maxGuests: 2,
-    tagline: 'Fluted charcoal-and-timber walls with sculptural twin bedside sconces.',
+    nightlyRate: 72000,
+    tagline:
+      'Fluted charcoal-and-walnut panelling with sculptural twin bedside sconces.',
     description:
-      'Designed around rich vertical walnut grain and matte charcoal fluting, this Elite Hotel room delivers serene evening comfort with warm twin sconces, marbled porcelain flooring, and flush bedside lighting controls.',
+      'Designed around rich vertical walnut grain and matte charcoal fluting, the Walnut Executive Suite delivers serene evening comfort with warm twin sconces, marbled porcelain flooring, and flush bedside lighting controls.',
     highlights: [
       'Fluted walnut and matte charcoal headboard wall',
       'Marbled porcelain floors & open timber wardrobe',
@@ -130,17 +121,19 @@ export const HOTEL_SPACES: HotelSuite[] = [
     bookable: true,
   },
   {
-    id: 'saddle-signature',
-    code: 'Suite 04',
-    name: 'Elite Signature Queen',
+    id: 'caramel-signature',
+    code: 'Suite 03',
+    name: 'Caramel Signature Room',
     category: 'Boutique Queen',
     image: '/assets/aistudio/unnamed__23__87d93cd5.webp',
     aspectClass: 'aspect-[4/3]',
     bedType: 'Queen Leather',
     maxGuests: 2,
-    tagline: 'Tufted saddle-leather upholstery, botanical art, and glossy wardrobe cabinetry.',
+    nightlyRate: 65000,
+    tagline:
+      'Tufted saddle-leather upholstery, botanical art, and glossy wardrobe cabinetry.',
     description:
-      'Bathed in soft warm-toned wood flooring and brass pendant light, the Elite Signature Queen pairs a tufted saddle-leather bed and matching bench with an upholstered lounge chair and marble side table.',
+      'Bathed in soft warm-toned wood flooring and brass pendant light, the Caramel Signature Room pairs a tufted saddle-leather bed and matching bench with an upholstered lounge chair and marble side table.',
     highlights: [
       'Tufted saddle-leather headboard & bench',
       'High-gloss taupe built-in wardrobe',
@@ -157,16 +150,18 @@ export const HOTEL_SPACES: HotelSuite[] = [
   },
   {
     id: 'timber-studio',
-    code: 'Suite 05',
-    name: 'Elite Timber Studio',
+    code: 'Suite 04',
+    name: 'Timber Studio Suite',
     category: 'Business & Stay',
     image: '/assets/aistudio/unnamed__12__6cdc0a26.webp',
     aspectClass: 'aspect-[4/3]',
     bedType: 'King Crisp Linen',
     maxGuests: 2,
-    tagline: 'Floating console workstation, smart television, and vertical oak slatting.',
+    nightlyRate: 58000,
+    tagline:
+      'Floating console workstation, smart television, and vertical oak slatting.',
     description:
-      'Tailored for productive business visits and restful nights at Elite Hotel, the Timber Studio pairs an illuminated circular vanity mirror and full-length floating console desk with blackout drapery and smart entertainment.',
+      'Tailored for productive business visits and restful nights in Ekete Inland, the Timber Studio Suite pairs an illuminated circular vanity mirror and full-length floating console desk with blackout drapery and smart entertainment.',
     highlights: [
       'Floating workstation console & ergonomic chair',
       'Wall-mounted smart TV & high-speed connectivity',
@@ -182,194 +177,125 @@ export const HOTEL_SPACES: HotelSuite[] = [
     bookable: true,
   },
   {
-    id: 'slate-residence',
+    id: 'courtyard-exterior',
     code: 'Grounds',
-    name: 'The Slate Residence & Courtyard',
+    name: 'Courtyard & Residence',
     category: 'Architecture & Grounds',
     image: HOTEL_INFO.exteriorImage,
     aspectClass: 'aspect-[4/3]',
     bedType: 'Private Paved Compound',
     maxGuests: 4,
+    nightlyRate: 0,
     tagline:
-      'Two-storey charcoal-grey facade, stone-clad entrance portico, and manicured checkered lawn.',
+      'Three-storey cream and charcoal balcony facade with gated paved courtyard parking.',
     description:
-      'Elite Hotel welcomes guests beneath a dark stone-clad portico with crisp white decorative gates. Tall vertical daylight windows, horizontal striped facade detailing, manicured green turf framed by black-and-white curbing, and an interlocking paved courtyard complete the arrival.',
+      'Positioned along 5 Eseoghene Street, Behind License Office in Ekete Inland, Ovwian, Monaco Luxe Hotel welcomes guests into a calm, gated interlocking-stone compound framed by bold charcoal balconies and quiet residential privacy.',
     highlights: [
-      'Charcoal-grey & white two-storey architectural facade',
-      'Dark stone-clad portico with white decorative gates',
-      'Interlocking paved courtyard for convenient parking',
-      'Manicured front lawn with checkered stone curbing',
+      'Contemporary three-storey cream & charcoal facade',
+      'Private gated interlocking-stone parking courtyard',
+      'Quiet residential street behind License Office',
+      'Dedicated 24-hour reception & security desk',
     ],
     finishes: [
-      { label: 'Architectural Slate', hex: '#4B5154' },
-      { label: 'Stone Portico', hex: '#343635' },
-      { label: 'Crisp White Trim', hex: '#F2F4F5' },
-      { label: 'Courtyard Lawn', hex: '#4B7B2B' },
+      { label: 'Warm Plaster', hex: '#D6CBB8' },
+      { label: 'Architectural Charcoal', hex: '#1F2326' },
+      { label: 'Courtyard Paver', hex: '#B9B0A4' },
+      { label: 'Deep Canopy', hex: '#263829' },
     ],
     bookable: false,
   },
 ];
 
-export interface PreviewSlide {
-  id: string;
-  suiteId: string;
-  kicker: string;
-  title: string;
-  subtitle: string;
-  image: string;
-  durationMs: number;
-  panFrom: string;
-  panTo: string;
-}
-
-export const ELITE_PREVIEW_SLIDES: PreviewSlide[] = [
-  {
-    id: 'preview-exterior',
-    suiteId: 'slate-residence',
-    kicker: 'Welcome to Elite Hotel',
-    title: 'The Slate Residence & Courtyard',
-    subtitle: 'Stone-clad grand portico, checkered lawn border, and private paved grounds.',
-    image: HOTEL_INFO.exteriorImage,
-    durationMs: 3600,
-    panFrom: 'scale(1.04) translate3d(-1.2%, 0%, 0)',
-    panTo: 'scale(1.11) translate3d(1.2%, -0.8%, 0)',
-  },
-  {
-    id: 'preview-checkered',
-    suiteId: 'executive-suite',
-    kicker: 'Suite 01 · Signature Accommodation',
-    title: 'Executive Checkered Suite',
-    subtitle: 'Black gold-inlaid headboard, crisp white king linen, and checkered marble floors.',
-    image: HOTEL_INFO.interiorImage,
-    durationMs: 3600,
-    panFrom: 'scale(1.04) translate3d(1.2%, 0.4%, 0)',
-    panTo: 'scale(1.11) translate3d(-1%, -0.8%, 0)',
-  },
-  {
-    id: 'preview-emerald',
-    suiteId: 'emerald-presidential',
-    kicker: 'Suite 02 · Presidential Sanctuary',
-    title: 'Elite Emerald Suite',
-    subtitle: 'Floor-to-ceiling emerald velvet tufting and warm recessed ceiling cove glow.',
-    image: '/assets/aistudio/inpaint_text_10_54ed33a5.jpg',
-    durationMs: 3400,
-    panFrom: 'scale(1.05) translate3d(0%, 1%, 0)',
-    panTo: 'scale(1.12) translate3d(0%, -1%, 0)',
-  },
-  {
-    id: 'preview-walnut',
-    suiteId: 'walnut-executive',
-    kicker: 'Suite 03 · Architectural King',
-    title: 'Elite Walnut King',
-    subtitle: 'Fluted charcoal and walnut walls framed by warm twin bedside sconces.',
-    image: '/assets/aistudio/unnamed__29__010ec6e2.webp',
-    durationMs: 3400,
-    panFrom: 'scale(1.04) translate3d(-1%, 0.5%, 0)',
-    panTo: 'scale(1.11) translate3d(1%, -0.6%, 0)',
-  },
-  {
-    id: 'preview-timber',
-    suiteId: 'timber-studio',
-    kicker: 'Suite 05 · Business & Stay',
-    title: 'Elite Timber Studio',
-    subtitle: 'Floating console workstation, backlit vanity mirror, and crisp king rest.',
-    image: '/assets/aistudio/unnamed__12__6cdc0a26.webp',
-    durationMs: 3400,
-    panFrom: 'scale(1.05) translate3d(0.8%, -0.5%, 0)',
-    panTo: 'scale(1.12) translate3d(-0.8%, 0.8%, 0)',
-  },
-];
-
 export const JOURNEY_ROOM_STORY: HotelJourneyChapter = {
   id: 'journey-suite',
-  suiteId: 'executive-suite',
-  kicker: 'Chapter I · Inside the Suite',
-  headline: 'Crisp monochrome calm accented with warm brass detail.',
+  suiteId: 'emerald-presidential',
+  kicker: 'Chapter I · Signature Interior',
+  headline: 'Emerald velvet depth paired with warm architectural light.',
   directionNote:
-    'Scroll through every detail of the Executive Checkered Suite, or click any stage to highlight it.',
-  image: HOTEL_INFO.interiorImage,
+    'Scroll through every detail of the Emerald Presidential Suite, or click any stage to highlight it.',
+  image: '/assets/aistudio/inpaint_text_10_54ed33a5.jpg',
   imageAlt:
-    'Elite Hotel bedroom featuring a black gold-trimmed headboard, crisp white king bed, checkered marble tile floor, mirrored wardrobe, and blue stained-glass door',
-  actionLabel: 'Reserve This Room',
+    'Monaco Luxe Hotel Emerald Presidential Suite with floor-to-ceiling tufted emerald headboard, walnut panels, burnt-sienna lounge chair, and warm recessed tray ceiling',
+  actionLabel: 'Reserve This Suite',
   steps: [
     {
       stepNumber: 1,
-      title: 'Black and brass headboard focal wall.',
+      title: 'Floor-to-ceiling emerald tufting.',
       detail:
-        'Set against bright white walls, the tall paneled black headboard features delicate horizontal and vertical gold inlay lines framing integrated bedside switch controls right within reach.',
+        'A towering deep-emerald velvet headboard commands the suite, flanked by acoustic vertical walnut slat panels and suspended bedside pendant globes that cast an intimate amber wash.',
       metricLabel: 'Signature Feature',
-      metricValue: 'Gold-Inlaid Headboard',
+      metricValue: 'Emerald Velvet Wall',
     },
     {
       stepNumber: 2,
-      title: 'Fresh white king bedding & rest.',
+      title: 'Sculptural mirror & cove glow.',
       detail:
-        'Pressed white linens, twin full pillows, a patterned diamond cushion, neatly rolled bath towel, and television remote prepare the room for unhurried rest from the moment you arrive.',
-      metricLabel: 'Bed Format',
-      metricValue: 'King · Up to 2 Guests',
+        'Layered recessed tray ceiling lighting illuminates an asymmetrical frameless mirror framed in warm fluted timber, balancing bright daylight calm with composed evening warmth.',
+      metricLabel: 'Lighting Design',
+      metricValue: 'Recessed LED Cove',
     },
     {
       stepNumber: 3,
-      title: 'Checkered marble floor & mirrored closet.',
+      title: 'Private lounge corner & marble table.',
       detail:
-        'High-contrast black-and-white checkered marble floor tiles lead directly to a soft-toned double wardrobe fitted with a tall dressing mirror for luggage, attire, and effortless preparation.',
-      metricLabel: 'Interior Finish',
-      metricValue: 'Checkered Marble Tile',
+        'A curved burnt-sienna armchair sits opposite a minimalist stone coffee table over textured monochrome carpeting — ideal for morning coffee or unhurried evening conversations.',
+      metricLabel: 'Seating Zone',
+      metricValue: 'Lounge & Coffee Table',
     },
     {
       stepNumber: 4,
-      title: 'Stained-glass en-suite privacy.',
+      title: 'King rest tailored to two guests.',
       detail:
-        'A distinctive deep-blue patterned glass door separates the sleeping quarters from your private en-suite bathroom, keeping the main room airy, composed, and quietly lit.',
-      metricLabel: 'Bathroom',
-      metricValue: 'Private En-Suite',
+        'Crisp white pressed bedding, twin full pillows, whisper-quiet climate control, and direct front-desk service complete the flagship sanctuary at Monaco Luxe Hotel.',
+      metricLabel: 'Nightly Rate',
+      metricValue: '₦85,000 / night',
     },
   ],
 };
 
 export const JOURNEY_EXTERIOR_STORY: HotelJourneyChapter = {
   id: 'journey-residence',
-  suiteId: 'executive-suite',
+  suiteId: 'emerald-presidential',
   kicker: 'Chapter II · The Residence',
-  headline: 'Distinctive slate architecture from courtyard gate to upper windows.',
+  headline: 'Bold cream and charcoal geometry behind a quiet private gate.',
   directionNote:
-    'Continue downward to explore the property exterior, or reverse upward back into the suites.',
+    'Continue downward to reach our Ekete Inland reception desk, or reverse upward through our suites.',
   image: HOTEL_INFO.exteriorImage,
   imageAlt:
-    'Elite Hotel modern two-storey charcoal-grey and white exterior building with stone portico, manicured lawn, and paved courtyard',
+    'Monaco Luxe Hotel modern three-storey cream and matte charcoal building exterior with paved interlocking courtyard in Ekete Inland, Ovwian',
   actionLabel: 'Book a Stay',
   steps: [
     {
       stepNumber: 1,
-      title: 'Stone-clad portico & gated arrival.',
+      title: 'Gated interlocking-stone courtyard.',
       detail:
-        'Guests arrive through an expansive interlocking stone courtyard into a bold grey stone-clad entrance portico bordered by crisp white decorative metalwork gates.',
+        'Set on 5 Eseoghene Street behind the License Office in Ekete Inland, Ovwian, the compound opens into a wide interlocking paved courtyard designed for effortless, discreet vehicle arrival.',
       metricLabel: 'Arrival',
       metricValue: 'Paved Courtyard Entry',
     },
     {
       stepNumber: 2,
-      title: 'Two-storey slate & white geometry.',
+      title: 'Cantilevered charcoal balconies.',
       detail:
-        'Deep charcoal-grey walls, sharp white window frames, and a signature horizontally striped side elevation give Elite Hotel a poised, unmistakable architectural presence.',
-      metricLabel: 'Facade',
-      metricValue: 'Slate & Crisp White',
+        'Deep matte charcoal balcony volumes contrast sharply against warm cream plaster elevations, giving Monaco Luxe Hotel an unmistakable contemporary silhouette.',
+      metricLabel: 'Architecture',
+      metricValue: 'Cream & Charcoal Facade',
     },
     {
       stepNumber: 3,
-      title: 'Tall vertical daylight windows.',
+      title: 'Calm residential privacy.',
       detail:
-        'Slender full-height stairwell windows and split-unit exterior climate installations across both storeys bring balanced natural daylight and reliable cooling indoors.',
-      metricLabel: 'Comfort',
-      metricValue: 'Air-Conditioned Rooms',
+        'Tucked away from main-road noise yet minutes from Ovwian and Warri access routes, guests enjoy peaceful rest, secure compound parking, and attentive on-site staff.',
+      metricLabel: 'Location',
+      metricValue: 'Ekete Inland, Ovwian',
     },
     {
       stepNumber: 4,
-      title: 'Manicured checkered lawn border.',
+      title: '24-hour reception & direct booking.',
       detail:
-        'A trim stretch of green lawn framed by alternating black-and-white stone curbing echoes the interior marble checkerboard, tying exterior and suite together as one cohesive identity.',
-      metricLabel: 'Grounds',
-      metricValue: 'Quiet Private Compound',
+        'Check in smoothly from 14:00 with dedicated front-desk support day and night, plus optional morning breakfast and Warri pickup arranged straight from your booking slip.',
+      metricLabel: 'Front Desk',
+      metricValue: '24-Hour Service',
     },
   ],
 };
